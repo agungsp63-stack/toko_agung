@@ -6,10 +6,12 @@ use Illuminate\Database\Eloquent\Model;
 
 class Product extends Model
 {
+    protected $table = 'products';
+
     protected $fillable = [
         'nama_barang',
         'harga',
         'stok',
-        'deskripsi'
+        'deskripsi',
     ];
 }
