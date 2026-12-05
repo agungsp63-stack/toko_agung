@@ -38,6 +38,10 @@
             <button type="button" onclick="toggleModalTambah()" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-center">
                 + Tambah Barang
             </button>
+            <!-- Tombol Export PDF -->
+            <a href="{{ route('products.exportPdf') }}" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-center">
+                Export PDF
+            </a>
             <input type="text" id="search" placeholder="Cari nama barang..."
                 class="border border-gray-300 rounded-lg px-4 py-2 w-full md:w-72 focus:outline-none focus:ring-2 focus:ring-blue-500">
         </div>

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Product;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 
 class ProductController extends Controller
@@ -64,5 +65,18 @@ class ProductController extends Controller
 
         return redirect()->route('products.index')
             ->with('success', 'Barang berhasil dihapus');
+    }
+
+    /**
+     * Export daftar barang ke file PDF.
+     */
+    public function exportPdf()
+    {
+        $products = Product::orderBy('id', 'desc')->get();
+
+        $pdf = Pdf::loadView('products.pdf', compact('products'));
+        
+        return $pdf->download('daftar-barang-toko-agung-' . date('Y-m-d') . '.pdf');
+        
     }
 }

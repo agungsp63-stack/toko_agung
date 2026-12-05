@@ -18,6 +18,9 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
+    // Route Export PDF (Harus di atas Route::resource)
+    Route::get('/products/export-pdf', [ProductController::class, 'exportPdf'])->name('products.exportPdf');
+
     Route::resource('products', ProductController::class)
         ->except(['create', 'show', 'edit']);
 });
