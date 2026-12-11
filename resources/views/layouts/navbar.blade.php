@@ -11,6 +11,8 @@
                 class="hidden sm:inline text-sm font-medium {{ request()->routeIs('products.*') ? 'text-blue-600' : 'text-gray-600 hover:text-blue-600' }}">
                 Daftar Barang
             </a>
+            <a href="{{ route('transactions.index') }}"class="hidden sm:inline text-sm font-medium {{ request()->routeIs('products.*') ? 'text-blue-600' : 'text-gray-600 hover:text-blue-600' }}">
+                Riwayat Transaksi</a>
         </div>
 
         {{-- Kanan: nama user + tombol logout --}}

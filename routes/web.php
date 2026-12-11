@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\TransactionController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -18,7 +19,10 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-    // Route Export PDF (Harus di atas Route::resource)
+    // Route Riwayat Transaksi Keluar-Masuk Stok
+    Route::get('/riwayat', [TransactionController::class, 'index'])->name('transactions.index');
+    Route::post('/riwayat', [TransactionController::class, 'store'])->name('transactions.store');
+
     Route::get('/products/export-pdf', [ProductController::class, 'exportPdf'])->name('products.exportPdf');
 
     Route::resource('products', ProductController::class)
